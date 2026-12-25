@@ -1,0 +1,79 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/framelynx",
+    "crates/framelynx-bench",
+]
+default-members = [
+    "crates/framelynx",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["EthanNOV56 <EthanNOV56@users.noreply.github.com>"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/EthanNOV56/FrameLynx"
+homepage = "https://framelynx.ethannov56.dev/"
+documentation = "https://docs.rs/framelynx"
+keywords = ["vision", "template-matching", "computer-use", "rpa", "canny"]
+categories = ["computer-vision", "multimedia::images", "algorithms"]
+
+[workspace.dependencies]
+framelynx = { path = "crates/framelynx", version = "0.1.0", default-features = false }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "bmp"] }
+serde = { version = "1.0", features = ["derive"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unreachable_pub = "deny"
+unused_crate_dependencies = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+unused_must_use = "deny"
+dead_code = "deny"
+unused_imports = "deny"
+unused_variables = "deny"
+unused_mut = "deny"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+expect_used = "deny"
+unwrap_used = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+unused_self = "deny"
+allow_attributes_without_reason = "deny"
+panic = "deny"
+panic_in_result_fn = "deny"
+get_unwrap = "deny"
+indexing_slicing = "deny"
+string_slice = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+dbg_macro = "deny"
+exit = "deny"
+lossy_float_literal = "deny"
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "deny"
+mem_forget = "deny"
+neg_cmp_op_on_partial_ord = "deny"
+drop_non_drop = "deny"
+unnecessary_unwrap = "deny"
+fallible_impl_from = "deny"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false
+
+[profile.bench]
+inherits = "release"

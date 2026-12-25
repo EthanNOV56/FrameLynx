@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Check formatting
+        if: matrix.os == 'ubuntu-latest'
+        run: cargo fmt --all -- --check
+      - name: Verify zero third-party deps in core
+        if: matrix.os == 'ubuntu-latest'
+        shell: bash
+        run: |
+          LINES=$(cargo tree -p framelynx --no-default-features | wc -l)
+          test "$LINES" -eq 1
+      - name: Test core (--no-default-features, forbid unsafe)
+        run: cargo test -p framelynx --no-default-features
+      - name: Test default features
+        run: cargo test -p framelynx
+      - name: Test all features
+        run: cargo test -p framelynx --all-features
+      - name: Test workspace (including synthetic parity)
+        run: cargo test --workspace
+      - name: Clippy (strict workspace lints)
+        run: |
+          cargo clippy -p framelynx --no-default-features --all-targets -- -D warnings
+          cargo clippy -p framelynx --all-features --all-targets -- -D warnings
+          cargo clippy -p framelynx-bench --all-targets -- -D warnings
+      - name: Rustdoc check
+        if: matrix.os == 'ubuntu-latest'
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+        run: cargo doc -p framelynx --all-features --no-deps
+
+  msrv:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.88.0
+      - name: Check MSRV 1.88 (core and all-features)
+        run: |
+          cargo check -p framelynx --no-default-features
+          cargo check -p framelynx --all-features

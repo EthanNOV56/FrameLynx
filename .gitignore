@@ -1,0 +1,20 @@
+# Rust build artifacts & library lockfile
+/target
+/Cargo.lock
+**/*.rs.bk
+
+# Profiling & coverage artifacts
+perf.data*
+flamegraph.svg
+*.profraw
+*.gcda
+*.gcno
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# OS / editor noise
+.DS_Store
+Thumbs.db

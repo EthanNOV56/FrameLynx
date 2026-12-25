@@ -1,0 +1,34 @@
+[package]
+name = "framelynx"
+description = "Pure-Rust, zero-C++ millisecond-class screen & UI template matching, edge verification, and visual perception engine."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+authors.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+documentation.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
+
+[features]
+default = ["simd", "image-io"]
+# Enables runtime-detected x86/x86_64 AVX2 dot-product kernels isolated in `simd.rs`.
+simd = []
+# Enables image file decoding (`from_file`, `from_dynamic_image`, `TemplateCache`).
+image-io = ["dep:image"]
+# Enables `serde::Serialize` / `serde::Deserialize` derives on public config & result types.
+serde = ["dep:serde"]
+# Enables high-level `WorldState` and `Perception` orchestration abstractions.
+perception = []
+# Enables deterministic 5x7 bitmap digit OCR and 64-bit perceptual signature label matching.
+ocr = []
+
+[dependencies]
+image = { workspace = true, optional = true }
+serde = { workspace = true, optional = true }
+
+[lints]
+workspace = true

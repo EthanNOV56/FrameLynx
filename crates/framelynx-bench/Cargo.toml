@@ -1,0 +1,27 @@
+[package]
+name = "framelynx-bench"
+description = "Synthetic UI benchmarks, brute-force numerical parity tests, and optional OpenCV oracle for FrameLynx."
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = []
+# Optional OpenCV C++ oracle for numerical & latency parity comparisons (requires local OpenCV + libclang).
+opencv = ["dep:opencv"]
+
+[dependencies]
+framelynx = { workspace = true, features = ["simd", "image-io", "ocr", "perception"] }
+opencv = { version = "0.98", optional = true, default-features = false, features = ["imgproc"] }
+
+[dev-dependencies]
+criterion = { version = "0.5", default-features = false }
+
+[[bench]]
+name = "vision_bench"
+harness = false
+
+[lints]
+workspace = true
